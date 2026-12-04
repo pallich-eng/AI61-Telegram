@@ -4,7 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f4f7fb" />
-    <meta name="description" content="A simple, shared group chat for everyone." />
+    <meta name="description" content="AI61 Chat is a simple shared group chat. Choose a nickname, read the conversation and chat live with everyone in one room." />
+    <meta name="application-name" content="AI61 Chat" />
+    <link rel="canonical" href="https://ai61-telegram.web.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI61 Chat" />
+    <meta property="og:title" content="AI61 Chat — One room, everyone" />
+    <meta property="og:description" content="A simple shared group chat. Choose a nickname, read the conversation and chat live with everyone in one room." />
+    <meta property="og:url" content="https://ai61-telegram.web.app/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AI61 Chat — One room, everyone" />
+    <meta name="twitter:description" content="A simple shared group chat. Choose a nickname, read the conversation and chat live with everyone in one room." />
     <title>AI61 Chat — One room, everyone</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,7 +44,7 @@
         </section>
         <footer class="composer-wrap">
           <div class="composer-hint" id="composer-hint">Be kind. This is a shared space.</div>
-          <form class="composer" id="message-form"><label class="visually-hidden" for="message-input">Write a message</label><textarea id="message-input" name="message" rows="1" maxlength="2000" placeholder="Write a message…" disabled></textarea><div class="composer-actions"><span class="composer-shortcut">Enter to send <span>·</span> Shift + Enter for a new line</span><button class="send-button" id="send-button" type="submit" disabled aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 4.7 20 12 4.6 19.3l1.2-6.1 8.1-1.2-8.1-1.2-1.2-6.1Z" fill="currentColor"/></svg></button></div></form>
+          <form class="composer" id="message-form"><div class="emoji-picker" id="emoji-picker" role="group" aria-label="Choose an emoji" hidden><button type="button" class="emoji-option" data-emoji="🙂" aria-label="Slightly smiling face">🙂</button><button type="button" class="emoji-option" data-emoji="😂" aria-label="Face with tears of joy">😂</button><button type="button" class="emoji-option" data-emoji="❤️" aria-label="Red heart">❤️</button><button type="button" class="emoji-option" data-emoji="👍" aria-label="Thumbs up">👍</button><button type="button" class="emoji-option" data-emoji="🎉" aria-label="Party popper">🎉</button></div><label class="visually-hidden" for="message-input">Write a message</label><textarea id="message-input" name="message" rows="1" maxlength="2000" placeholder="Write a message…" disabled></textarea><div class="composer-actions"><div class="composer-tools"><button class="emoji-toggle" id="emoji-toggle" type="button" aria-label="Insert emoji" aria-expanded="false" aria-controls="emoji-picker" disabled>☺</button><span class="composer-shortcut">Enter to send <span>·</span> Shift + Enter for a new line</span></div><button class="send-button" id="send-button" type="submit" disabled aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 4.7 20 12 4.6 19.3l1.2-6.1 8.1-1.2-8.1-1.2-1.2-6.1Z" fill="currentColor"/></svg></button></div></form>
         </footer>
       </section>
       <p class="page-footnote"><span>Made for good conversations</span><span>·</span><span>One room, no noise</span></p>
