@@ -44,6 +44,8 @@ const elements = {
   messageForm: document.querySelector("#message-form"),
   messageInput: document.querySelector("#message-input"),
   sendButton: document.querySelector("#send-button"),
+  emojiToggle: document.querySelector("#emoji-toggle"),
+  emojiPicker: document.querySelector("#emoji-picker"),
   modal: document.querySelector("#nickname-modal"),
   nicknameForm: document.querySelector("#nickname-form"),
   nicknameInput: document.querySelector("#nickname-input"),
@@ -73,6 +75,29 @@ elements.jumpLatest.addEventListener("click", () => scrollToLatest(true));
 elements.changeName.addEventListener("click", () => openNicknameModal(state.nickname));
 elements.nicknameForm.addEventListener("submit", submitNickname);
 elements.messageForm.addEventListener("submit", sendMessage);
+elements.emojiToggle.addEventListener("click", () => {
+  const opening = elements.emojiPicker.hidden;
+  elements.emojiPicker.hidden = !opening;
+  elements.emojiToggle.setAttribute("aria-expanded", String(opening));
+});
+elements.emojiPicker.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-emoji]");
+  if (!button) return;
+  const input = elements.messageInput;
+  const start = input.selectionStart;
+  const end = input.selectionEnd;
+  input.setRangeText(button.dataset.emoji, start, end, "end");
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.focus();
+  elements.emojiPicker.hidden = true;
+  elements.emojiToggle.setAttribute("aria-expanded", "false");
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".composer-tools") && !event.target.closest("#emoji-picker")) {
+    elements.emojiPicker.hidden = true;
+    elements.emojiToggle.setAttribute("aria-expanded", "false");
+  }
+});
 elements.messageInput.addEventListener("input", () => {
   elements.messageInput.style.height = "auto";
   elements.messageInput.style.height = `${Math.min(elements.messageInput.scrollHeight, 110)}px`;
@@ -125,6 +150,7 @@ async function submitNickname(event) {
     elements.profileName.textContent = nickname;
     elements.changeName.hidden = false;
     elements.messageInput.disabled = false;
+    elements.emojiToggle.disabled = false;
     elements.messageInput.focus();
     listenForChat();
   } catch (error) {
