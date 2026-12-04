@@ -1,0 +1,38 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "messages": {
+      ".read": "auth != null",
+      "$messageId": {
+        ".write": "auth != null && !data.exists() && newData.child('senderId').val() === auth.uid",
+        ".validate": "newData.hasChildren(['senderId', 'senderName', 'text', 'createdAt'])",
+        "senderId": {
+          ".validate": "newData.isString() && newData.val() === auth.uid"
+        },
+        "senderName": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 32"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": "false"
+        }
+      }
+    },
+    "readReceipts": {
+      ".read": "auth != null",
+      "$messageId": {
+        "$uid": {
+          ".write": "auth != null && $uid === auth.uid && root.child('messages').child($messageId).exists() && root.child('messages').child($messageId).child('senderId').val() !== auth.uid && (!data.exists() || newData.isNumber())",
+          ".validate": "newData.isNumber()"
+        }
+      }
+    }
+  }
+}
+

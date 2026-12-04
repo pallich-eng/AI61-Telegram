@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta name="description" content="A simple, shared group chat for everyone." />
+    <title>AI61 Chat — One room, everyone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main class="app-frame">
+      <section class="chat-card" aria-label="AI61 public group chat">
+        <header class="topbar">
+          <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6.5 8.75A4.75 4.75 0 0 1 11.25 4h11.5a4.75 4.75 0 0 1 4.75 4.75v7.5A4.75 4.75 0 0 1 22.75 21H17l-6.2 5.12c-.76.63-1.9.08-1.9-.91V21.8a4.74 4.74 0 0 1-2.4-4.13v-8.92Z" fill="currentColor"/><path d="M11 11.2h10M11 15.2h6.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <div class="brand-copy"><span class="brand-name">AI61 <span>CHAT</span></span><span class="brand-caption">A little corner of the internet</span></div>
+          <div class="topbar-right">
+            <span class="connection-pill" id="connection-status"><span class="status-dot"></span><span id="connection-label">Connecting</span></span>
+            <button class="profile-button" id="change-name" type="button" hidden aria-label="Change nickname"><span class="profile-initial" id="profile-initial">?</span><span class="profile-name" id="profile-name">Guest</span><span class="chevron" aria-hidden="true">⌄</span></button>
+          </div>
+        </header>
+        <section class="room-heading" aria-labelledby="room-title">
+          <div class="room-heading-copy"><div class="eyebrow"><span class="live-dot"></span> THE COMMON ROOM</div><h1 id="room-title">One room, everyone.</h1><p>A shared conversation for the whole group. Say hello and jump in.</p></div>
+          <div class="room-chip"><span class="room-chip-icon" aria-hidden="true">✳</span><span>Just one conversation</span></div>
+        </section>
+        <section class="chat-area" aria-label="Conversation">
+          <div class="history-scroll" id="history-scroll" aria-live="polite" aria-relevant="additions text"><div class="history-inner" id="message-list"><div class="history-loading" id="history-loading"><span class="loading-spinner"></span><span>Joining the conversation…</span></div></div></div>
+          <button class="jump-latest" id="jump-latest" type="button" hidden>↓ <span>Latest messages</span></button>
+        </section>
+        <footer class="composer-wrap">
+          <div class="composer-hint" id="composer-hint">Be kind. This is a shared space.</div>
+          <form class="composer" id="message-form"><label class="visually-hidden" for="message-input">Write a message</label><textarea id="message-input" name="message" rows="1" maxlength="2000" placeholder="Write a message…" disabled></textarea><div class="composer-actions"><span class="composer-shortcut">Enter to send <span>·</span> Shift + Enter for a new line</span><button class="send-button" id="send-button" type="submit" disabled aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 4.7 20 12 4.6 19.3l1.2-6.1 8.1-1.2-8.1-1.2-1.2-6.1Z" fill="currentColor"/></svg></button></div></form>
+        </footer>
+      </section>
+      <p class="page-footnote"><span>Made for good conversations</span><span>·</span><span>One room, no noise</span></p>
+    </main>
+    <div class="modal-backdrop" id="nickname-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+      <form class="welcome-card" id="nickname-form">
+        <div class="welcome-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6.5 8.75A4.75 4.75 0 0 1 11.25 4h11.5a4.75 4.75 0 0 1 4.75 4.75v7.5A4.75 4.75 0 0 1 22.75 21H17l-6.2 5.12c-.76.63-1.9.08-1.9-.91V21.8a4.74 4.74 0 0 1-2.4-4.13v-8.92Z" fill="currentColor"/><path d="M11 11.2h10M11 15.2h6.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <span class="welcome-kicker">WELCOME TO AI61 CHAT</span><h2 id="welcome-title">What should we<br />call you?</h2><p>Pick a nickname and join the shared conversation.</p>
+        <label class="name-label" for="nickname-input">YOUR NICKNAME</label><input id="nickname-input" name="nickname" autocomplete="nickname" maxlength="32" placeholder="e.g. Alex" required />
+        <p class="form-error" id="nickname-error" role="alert" hidden></p><button class="join-button" id="join-button" type="submit"><span>Join the conversation</span><span aria-hidden="true">→</span></button>
+        <p class="welcome-footnote"><span class="lock-icon" aria-hidden="true">⌑</span> No account needed. Your nickname is all you need.</p>
+      </form>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
+
