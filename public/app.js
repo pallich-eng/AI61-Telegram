@@ -128,6 +128,7 @@ async function submitNickname(event) {
     elements.messageInput.focus();
     listenForChat();
   } catch (error) {
+    console.error("Firebase sign-in failed", error);
     showNicknameError(authErrorMessage(error));
   } finally {
     elements.joinButton.disabled = false;
@@ -353,9 +354,14 @@ function showToast(message) {
 }
 
 function authErrorMessage(error) {
+  if (error.code === "auth/unauthorized-domain") return `Firebase Authentication does not allow this site. Add ${window.location.hostname} under Firebase Console → Authentication → Settings → Authorized domains.`;
   if (error.code === "auth/operation-not-allowed") return "Turn on Anonymous sign-in in Firebase Authentication settings, then reload.";
+  if (error.code === "auth/invalid-api-key" || error.code === "auth/app-not-authorized") return "Firebase rejected the API key for this site. Check the project config and API key restrictions.";
+  if (error.code === "auth/configuration-not-found") return "Firebase Authentication is not configured for this project. Enable Anonymous sign-in in Firebase Console.";
+  if (error.code === "auth/too-many-requests") return "Firebase temporarily limited new anonymous sign-ins. Try again later.";
   if (error.code === "PERMISSION_DENIED" || error.code === "database/permission-denied") return "Firebase denied access. Deploy the database.rules.json rules and check Anonymous sign-in.";
   if (error.code === "auth/network-request-failed" || !navigator.onLine) return "Connection lost. Check your internet and try again.";
-  return "Could not connect to Firebase. Check the project setup and try again.";
+  const code = error.code || error.name || "unknown";
+  return `Firebase sign-in failed (${code}). Check the browser console for details.`;
 }
 
