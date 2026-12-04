@@ -37,7 +37,6 @@ const elements = {
   connectionLabel: document.querySelector("#connection-label"),
   changeName: document.querySelector("#change-name"),
   profileName: document.querySelector("#profile-name"),
-  profileInitial: document.querySelector("#profile-initial"),
   history: document.querySelector("#history-scroll"),
   messageList: document.querySelector("#message-list"),
   historyLoading: document.querySelector("#history-loading"),
@@ -124,7 +123,6 @@ async function submitNickname(event) {
     localStorage.setItem("ai61-chat-nickname", nickname);
     elements.modal.hidden = true;
     elements.profileName.textContent = nickname;
-    elements.profileInitial.textContent = nickname.charAt(0).toUpperCase();
     elements.changeName.hidden = false;
     elements.messageInput.disabled = false;
     elements.messageInput.focus();

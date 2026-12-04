@@ -1,7 +1,7 @@
 {
   "rules": {
-    ".read": false,
-    ".write": false,
+    ".read": "false",
+    ".write": "false",
     "messages": {
       ".read": "auth != null",
       "$messageId": {
